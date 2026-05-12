@@ -1,257 +1,163 @@
 # Fullstack Final - Realtime Chat Platform
 
-Ứng dụng chat fullstack gồm frontend React, backend Express, realtime Socket.IO và tính năng gọi thoại/video kiểu FaceTime bằng WebRTC.
+🧰 **Tech stack:** </br>
+![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
+![NodeJS](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
+![ExpressJS](https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white)
+![Socket.IO](https://img.shields.io/badge/Socket.IO-010101?style=for-the-badge&logo=socketdotio&logoColor=white)
+![WebRTC](https://img.shields.io/badge/WebRTC-333333?style=for-the-badge&logo=webrtc&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-4EA94B?style=for-the-badge&logo=mongodb&logoColor=white)
+![Redis](https://img.shields.io/badge/Redis-DD0031?style=for-the-badge&logo=redis&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+![Nginx](https://img.shields.io/badge/Nginx-009639?style=for-the-badge&logo=nginx&logoColor=white)
 
-## Link video demo
+A realtime chat application with a React frontend, Express backend, Socket.IO messaging, and WebRTC voice/video calls.
 
-https://drive.google.com/file/d/1wHheMBJ_BHPnYSpHKes3pg9FDcw_cXT5/view
+## Key Features
 
-## Tính năng chính
+- User registration, login, refresh token, and logout
+- User profile management with avatars and privacy options
+- Friend requests, suggestions, block/unblock
+- One-on-one and group chat
+- Text, emoji, file sharing, message edit/delete, reactions
+- Online/offline presence via Socket.IO
+- Realtime voice and video calls using WebRTC
+- Redis adapter support for scaling Socket.IO across multiple backend instances
+- Nginx reverse proxy for frontend, API, and WebSocket routing
 
-- Đăng ký, đăng nhập, refresh token và đăng xuất.
-- Quản lý hồ sơ người dùng, avatar, thông tin cá nhân và quyền riêng tư.
-- Kết bạn, gợi ý bạn bè, lời mời kết bạn, chặn/bỏ chặn người dùng.
-- Chat 1-1 và chat nhóm.
-- Gửi tin nhắn văn bản, emoji, file đính kèm.
-- Sửa, thu hồi, xem chi tiết và reaction tin nhắn.
-- Trạng thái online/offline qua Socket.IO.
-- Gọi thoại và gọi video realtime bằng WebRTC.
-- Hỗ trợ scale nhiều backend instance bằng Redis adapter cho Socket.IO.
-- Reverse proxy bằng Nginx cho frontend, API và WebSocket.
+## Tech Stack
 
-## Công nghệ sử dụng
+- Frontend: React, Vite, Tailwind CSS, Socket.IO Client, WebRTC, Lucide React
+- Backend: Node.js, Express, PostgreSQL, MongoDB, Redis, Socket.IO, JWT, Multer
+- Infrastructure: Docker Compose, Nginx
 
-### Frontend
-
-- React
-- Vite
-- Tailwind CSS
-- Socket.IO Client
-- WebRTC browser APIs
-- Lucide React
-
-### Backend
-
-- Node.js
-- Express
-- PostgreSQL
-- MongoDB
-- Redis
-- Socket.IO
-- Socket.IO Redis Adapter
-- JWT authentication
-- Multer upload
-
-### Infrastructure
-
-- Docker Compose
-- Nginx
-- Redis
-- PostgreSQL
-- MongoDB
-
-## Cấu trúc thư mục
+## Project Structure
 
 ```text
 .
 ├── be-fullstack/          # Backend Express + Socket.IO
-│   ├── config/            # PostgreSQL, MongoDB, socket config cũ
-│   ├── database/          # SQL backup/data
+│   ├── config/            # Database and socket configuration
+│   ├── database/          # SQL files and backups
 │   ├── src/
-│   │   ├── middleware/    # Auth, upload
-│   │   ├── modules/       # auth, users, friends, messages, groups...
+│   │   ├── middleware/    # Auth and upload middleware
+│   │   ├── modules/       # Features: auth, users, friends, messages, groups...
 │   │   ├── socketio/      # Socket.IO handlers
 │   │   └── utils/         # JWT utilities
-│   └── uploads/           # File upload runtime
-├── fe-fullstack/          # Frontend React/Vite
+│   └── uploads/           # Uploaded files
+├── fe-fullstack/          # Frontend React/Vite app
 │   ├── public/
 │   └── src/
 │       ├── api/           # HTTP clients
-│       ├── components/    # UI/chat/call/profile components
-│       ├── context/       # Auth, settings, notification, call providers
+│       ├── components/    # UI and chat components
+│       ├── context/       # App context providers
 │       ├── hooks/
 │       ├── pages/
-│       ├── socket/        # Socket.IO client
-│       └── webRTC/        # RTCPeerConnection setup
-├── ngix/                  # Reverse proxy Nginx config
+│       ├── socket/        # Socket.IO client setup
+│       └── webRTC/        # WebRTC peer logic
+├── ngix/                  # Nginx proxy config
 └── docker-compose.yml
 ```
 
-## Yêu cầu môi trường
+## Requirements
 
 - Node.js 20+
-- npm.
-- Docker và Docker Compose nếu chạy bằng container.
-- PostgreSQL, MongoDB và Redis nếu chạy local không dùng Docker.
+- npm
+- Docker and Docker Compose for container deployment
+- PostgreSQL, MongoDB, and Redis for local development (if not using Docker)
 
-## Cấu hình
+## Setup
 
-truy cập vào folder `be-fullstack` chạy
+### Backend
 
-```
-npm i
-```
-
-Tương tự cho folder `fe-fullstack`
-
-Tạo file .env ở 2 folder `be-fullstack` và `fe-fullstack`
-
-### Backend: `be-fullstack/.env`
-
-```env
-PORT=8000
-URL=http://localhost:8000
-REDIS_URL=redis://redis:6379
-JWT_ACCESS_SECRET=super_secret_key
-JWT_REFRESH_SECRET=secret_key
-JWT_EXPIRES_IN=15m
-JWT_REFRESH_LONG_EXPIRES_IN=604800000   # 7 days
-JWT_REFRESH_SHORT_EXPIRES_IN=86400000   # 1 day
-
-# ----
-DATABASE_URL=postgresql://postgres.iwfvukzrrlthosbipqlt:Minhtam26112005%21@aws-1-ap-northeast-1.pooler.supabase.com:6543/postgres
-MONGO_URI = mongodb+srv://tapudo32362_db_user:Mbrco9mfdd8SAz2G@chattingflatform.14xkrvs.mongodb.net/?appName=ChattingFlatform
-
-# database cloud
-SUPABASE_DB_HOST=aws-0-ap-southeast-1.pooler.supabase.com
-SUPABASE_DB_PORT=6543
-SUPABASE_DB_USER=postgres
-SUPABASE_DB_PASSWORD=your_password
-SUPABASE_DB_NAME=postgres
-
-#REDIS
-REDIS_URL=redis://redis:6379
-REDIS_LOCAL=redis://localhost:6379
-```
-
-### Frontend: `fe-fullstack/.env`
-
-```env
-VITE_API_URL=/api
-VITE_CLOUDINARY_CLOUD_NAME=dqdmgz59k
-VITE_CLOUDINARY_UPLOAD_PRESET=ml_default
-VITE_SOCKET_URL=https://callen-patchy-acceleratedly.ngrok-free.dev/
-```
-
-## Chạy bằng Docker Compose
-
-Chạy toàn bộ hệ thống:
+1. Open a terminal in `be-fullstack`
+2. Install dependencies:
 
 ```bash
-docker compose up -d
-ngrok http 80
-```
-
-Sau khi chạy thành công:
-
-- Cần đảm bảo đã tải docker và ngrok ở máy.
-- Frontend/Nginx: `http://localhost`
-- API health check: `http://localhost/api/instance`
-- Backend nội bộ container: port `8000`
-
-Trong docker-compose đã tự scale thành 3 replica cho backend, chạy
-
-Hệ thống đã cấu hình:
-
-- Nginx reverse proxy cho `/`, `/api/` và `/socket.io/`.
-- WebSocket upgrade headers.
-- Redis adapter cho Socket.IO.
-- `ip_hash` trong Nginx để giảm việc Socket.IO handshake bị chuyển backend instance.
-
-Dừng container:
-
-```bash
-docker compose down
-```
-
-Dừng và xóa volume dữ liệu:
-
-```bash
-docker compose down -v
-```
-
-## Chạy local (nếu cần)
-
-### 1. Cài backend
-
-```bash
-cd be-fullstack
 npm install
 ```
 
-Chuẩn bị PostgreSQL, MongoDB và Redis local, sau đó cập nhật `be-fullstack/.env`.
-
-Chạy migration nếu cần:
-
-```bash
-npm run migrate
-```
-
-Chạy seed nếu cần dữ liệu mẫu:
-
-```bash
-npm run seed
-```
-
-Start backend:
+3. Create a `.env` file with your local database and Redis values.
+4. Start the backend:
 
 ```bash
 npm run dev
 ```
 
-Backend mặc định chạy ở:
+Default backend URL:
 
 ```text
 http://localhost:8000
 ```
 
-### 2. Cài frontend
+### Frontend
 
-Mở terminal khác:
+1. Open a separate terminal in `fe-fullstack`
+2. Install dependencies:
 
 ```bash
-cd fe-fullstack
 npm install
+```
+
+3. Start the frontend:
+
+```bash
 npm run dev
 ```
 
-Frontend mặc định chạy ở:
+Default frontend URL:
 
 ```text
 http://localhost:5173
 ```
 
-Vite dev server đã proxy:
+## Docker Compose
 
-- `/api` sang `http://localhost:8000`
-- `/socket.io` sang `http://localhost:8000`
+Use Docker Compose to start the full stack setup:
 
-## Scripts hữu ích
+```bash
+docker compose up -d
+```
+
+Stop containers:
+
+```bash
+docker compose down
+```
+
+Remove volumes:
+
+```bash
+docker compose down -v
+```
+
+## Useful Scripts
 
 ### Backend
 
 ```bash
-npm run dev          # Chạy backend bằng nodemon
-npm start            # Chạy backend bằng node
-npm run migrate      # Chạy PostgreSQL migrations
-npm run migrate:down # Rollback migration
-npm run seed         # Seed dữ liệu
+npm run dev          # Run backend with nodemon
+npm start            # Run backend with node
+npm run migrate      # Run database migrations
+npm run migrate:down # Roll back migrations
+npm run seed         # Seed sample data
 ```
 
 ### Frontend
 
 ```bash
-npm run dev      # Chạy Vite dev server
-npm run build    # Build production
-npm run preview  # Preview build
-npm run lint     # Kiểm tra ESLint
+npm run dev      # Start Vite development server
+npm run build    # Build production files
+npm run preview  # Preview production build
+npm run lint     # Run ESLint checks
 ```
 
-## API chính
+## API Overview
 
-Backend mount các route dưới prefix `/api`.
+The backend exposes routes under `/api`.
 
-### Auth
+### Authentication
 
 - `POST /api/auth/login`
 - `POST /api/auth/refresh`
@@ -261,6 +167,7 @@ Backend mount các route dưới prefix `/api`.
 ### Users
 
 - `POST /api/users/register`
+
 - `GET /api/users`
 - `GET /api/users/search`
 - `GET /api/users/:id`
@@ -307,64 +214,66 @@ Backend mount các route dưới prefix `/api`.
 - `DELETE /api/groups/:id`
 - `POST /api/groups/:id/leave`
 - `POST /api/groups/:id/members`
+## Socket.IO Events
 
-## Socket.IO events
-
-Socket client kết nối tới `/socket.io` và gửi JWT qua `auth.token`.
+The socket client connects to `/socket.io` and sends the JWT through `auth.token`.
 
 ### Presence
 
-- Client emit `register`
-- Client emit `set_online_visibility`
-- Server emit `getOnlineUsers`
+- Client emits `register`
+- Client emits `set_online_visibility`
+- Server emits `getOnlineUsers`
 
 ### Chat
 
-- Client emit `join_conversation`
-- Client emit `send_message`
-- Client emit `typing`
-- Server emit `receive_message`
-- Server emit `typing`
+- Client emits `join_conversation`
+- Client emits `send_message`
+- Client emits `typing`
+- Server emits `receive_message`
+- Server emits `typing`
 
-### Call/WebRTC
+### Call / WebRTC
 
-- Client emit `call_user`
-- Server emit `incoming_call`
-- Client emit `answer_call`
-- Server emit `call_accepted`
+- Client emits `call_user`
+- Server emits `incoming_call`
+- Client emits `answer_call`
+- Server emits `call_accepted`
 - Client/server relay `ice_candidate`
 - Client/server relay `call_media_toggle`
-- Client emit `end_call`
-- Server emit `call_ended`
-- Server emit `call_unavailable`
+- Client emits `end_call`
+- Server emits `call_ended`
+- Server emits `call_unavailable`
 
-## gọi video/thoại
+## Voice/Video Calling
 
-Tính năng gọi dùng WebRTC, vì vậy cần lưu ý:
+The calling feature uses WebRTC, so please note:
 
-- Camera/microphone chỉ hoạt động trên secure origin: `https://`, `localhost`, hoặc môi trường được browser cho phép.
-- Hai client phải kết nối được Socket.IO để trao đổi offer/answer/ICE candidate.
-- Mặc định đang dùng Google STUN servers trong `fe-fullstack/src/webRTC/peer.js`.
+- Camera and microphone access only work on secure origins: `https://`, `localhost`, or browser-approved environments.
+- Both clients must be connected to Socket.IO in order to exchange offer/answer and ICE candidates.
+- Google STUN servers are currently configured in `fe-fullstack/src/webRTC/peer.js`.
 
-## Kiểm tra nhanh sau khi setup
+## Quick Test After Setup
 
-1. Chạy docker
-2. Đăng ký 2 tài khoản.
-3. Kết bạn hoặc tạo direct conversation.
-4. Gửi tin nhắn.
-5. Thử gọi thoại/video giữa 2 browser hoặc 2 thiết bị.
+1. Start Docker containers.
+2. Register two accounts.
+3. Add friends or create a direct conversation.
+4. Send messages.
+5. Test voice/video calls between two browsers or devices.
 
 ## Troubleshooting
 
-### Không kết nối được Socket.IO
+### Unable to connect to Socket.IO
 
-- Kiểm tra backend có chạy ở port `8000`.
-- Kiểm tra proxy `/socket.io` trong `fe-fullstack/vite.config.js` hoặc `ngix/nginx.conf`.
-- Kiểm tra token đăng nhập còn hợp lệ.
-- Nếu scale backend, đảm bảo Redis hoạt động và `REDIS_URL` đúng.
+- Ensure the backend is running on port `8000`.
+- Check the `/socket.io` proxy configuration in `fe-fullstack/vite.config.js` or `ngix/nginx.conf`.
+- Verify that the authentication token is still valid.
+- If using scaled backend instances, ensure Redis is running and `REDIS_URL` is configured correctly.
 
-### Không thấy camera hoặc không nghe mic
+### Camera or microphone not working
 
-- Kiểm tra quyền camera/microphone trong browser.
-- Đảm bảo trang chạy trên `localhost` hoặc `https`.
-- Xem DevTools Console để tìm log `[webrtc]`, `Failed to get local media`, `Failed to add ICE candidate`.
+- Check browser permissions for camera and microphone access.
+- Make sure the application is running on `localhost` or `https`.
+- Open DevTools Console and look for logs such as:
+  - `[webrtc]`
+  - `Failed to get local media`
+  - `Failed to add ICE candidate`
